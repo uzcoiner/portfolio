@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oqim · Sardor Hoji</title>
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/style/finance.css">
+<script defer src="assets/locale.js"></script>
+<script defer src="assets/finance.js"></script>
+<link rel="stylesheet" href="assets/style/polish.css">
+</head>
+<body>
+<header><a id="back" href="projects.html">← Portfolio</a><strong><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M4 24V16M14 24V10M24 24V4" stroke="#c0f870" stroke-width="7" stroke-linecap="round"/></svg>Oqim</strong><div id="lang"></div></header>
+<main>
+<div class="title"><div><small>SARDOR HOJI &nbsp; / &nbsp; UZS</small><h1 data-en="Financial overview">Moliyaviy tahlil</h1></div>
+<div class="controls"><select id="mode" aria-label="Data / Ma’lumot"><option value="demo" data-en="Sample data">Namuna</option><option value="own" data-en="Personal records">Shaxsiy hisob</option></select>
+<select id="month" aria-label="Month / Oy"></select>
+<button class="primary" id="add" data-en="+ Add entry">+ Yozuv qo‘shish</button></div></div>
+<p id="notice"></p>
+<div id="metrics" aria-live="polite"></div>
+<div class="plots">
+<section><div class="row"><h2 data-en="Cash flow">Pul oqimi</h2><select id="range" aria-label="Period / Davr"><option value="6" data-en="6 months">6 oy</option><option value="12" data-en="12 months">12 oy</option></select></div>
+<div class="legend"><span data-en="Income">Daromad</span><span data-en="Expenses">Xarajat</span></div>
+<div id="bars"></div><div id="detail"></div>
+</section>
+<section><h2 data-en="Expense breakdown">Xarajatlar tarkibi</h2><div id="mix"></div></section>
+</div>
+<section class="ledger">
+<div class="row"><h2 data-en="Transactions">Operatsiyalar</h2><button id="csv" data-en="↓ Export CSV">↓ CSV yuklash</button></div>
+<div class="controls"><input id="search" type="search" aria-label="Search / Izlash" placeholder="Izlash…"><select id="category" aria-label="Category / Toifa"></select><span id="count"></span></div>
+<div id="records"></div>
+</section>
+</main>
+<dialog id="modal"><form id="form">
+<div class="row"><h2 data-en="New entry">Yangi yozuv</h2><button type="button" id="close" aria-label="Close / Yopish">×</button></div>
+<p data-en="Saved to Personal records in this browser only.">Faqat shu brauzerdagi «Shaxsiy hisob» bo‘limiga saqlanadi.</p>
+<label><span data-en="Type">Turi</span><select id="type"><option value="out" data-en="Expense">Xarajat</option><option value="in" data-en="Income">Daromad</option></select></label>
+<label><span data-en="Category">Toifa</span><select id="kind"></select></label>
+<label><span data-en="Amount (UZS)">Summa (so‘m)</span><input type="number" id="amount" min="1" max="999999999999" step="1" required placeholder="150000"></label>
+<label><span data-en="Date">Sana</span><input type="date" id="date" min="1900-01-01" max="2100-12-31" required></label>
+<label><span data-en="Note (optional)">Izoh (ixtiyoriy)</span><input id="note" maxlength="70"></label>
+<button class="primary" data-en="Save entry">Saqlash</button>
+</form></dialog>
+</body></html>

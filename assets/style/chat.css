@@ -1,0 +1,31 @@
+#sardor-chat{--paper:#171b20;--bubble:#242b31;--edge-chat:#384149;--accent-chat:#c0f870;--ink-chat:#b7c0c9;position:fixed;right:clamp(14px,3vw,42px);bottom:calc(18px + env(safe-area-inset-bottom));font:550 14px/1.55 Manrope,Arial,sans-serif;z-index:30;color:#f6f8fb}
+[data-theme=light] #sardor-chat{--paper:#fff;--bubble:#eef2ed;--edge-chat:#d4ddd4;--accent-chat:#356815;--ink-chat:#485a53;color:#17221c}
+#sardor-chat [hidden]{display:none!important}
+#sardor-chat button{font:700 13px Manrope,Arial,sans-serif;cursor:pointer;color:inherit;min-width:0;border:0;background:transparent}
+#sardor-chat .launcher,#sardor-chat form button{display:flex;align-items:center;gap:10px;padding:14px 21px;border-radius:32px;background:#c0f870;color:#111911;box-shadow:0 5px 24px #0003;font-size:15px}
+#sardor-chat .launcher:hover{background:#d4ffa3}
+#chat-panel{display:flex;flex-direction:column;width:min(398px,calc(100vw - 28px));height:min(572px,calc(100dvh - 44px));border-radius:22px;border:1px solid var(--edge-chat);background:var(--paper);box-shadow:0 18px 75px #0005;overflow:hidden}
+.chat-head{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--edge-chat);font-size:17px;font-weight:800}
+.chat-state{color:var(--accent-chat);font-size:12px;font-weight:600}
+#sardor-chat .chat-head button{margin-left:auto;font-size:23px;padding:4px 10px}
+.chat-log{flex:1;min-height:70px;overflow-y:auto;overscroll-behavior:contain;padding:15px}
+.chat-log>div{padding:11px 14px;width:fit-content;max-width:94%;overflow-wrap:anywhere;border-radius:16px 16px 16px 4px;background:var(--bubble);margin-bottom:12px}
+.chat-log .mine{background:#d6f8ae;color:#162418;margin-left:auto;border-radius:16px 16px 4px 16px}
+#sardor-chat a{color:var(--accent-chat);font-weight:750}
+.chat-log a{display:block;padding-top:6px}
+.chat-topics{display:flex;flex-wrap:wrap;gap:6px;padding:0 15px}
+#sardor-chat .chat-topics button{border:1px solid var(--edge-chat);border-radius:18px;padding:7px 11px;color:var(--accent-chat);background:var(--paper)}
+#sardor-chat .chat-topics button:hover{background:var(--bubble)}
+.chat-note{font-size:12px;color:var(--ink-chat);padding:12px 17px}
+#sardor-chat form{display:flex;gap:7px;padding:0 14px 15px}
+#sardor-chat input{font:inherit;flex:1;min-width:0;color:inherit;background:var(--bubble);border-radius:14px;border:1px solid var(--edge-chat);padding:10px 12px}
+#sardor-chat form button{padding:0;width:44px;justify-content:center;border-radius:14px;font-size:22px}
+#sardor-chat button:disabled{opacity:.5}
+#sardor-chat :focus-visible{outline:2px solid var(--accent-chat);outline-offset:1px}
+body:has(#sardor-chat){padding-bottom:74px}
+@media(max-height:480px){.chat-head{padding:5px 14px}.chat-topics{flex-wrap:nowrap;overflow:auto;flex-shrink:0}.chat-note{padding:5px 14px}}
+@media print{#sardor-chat{display:none}}
+@media(max-width:460px){#sardor-chat{right:12px;left:12px;pointer-events:none}#sardor-chat .launcher{margin-left:auto}#chat-panel,#sardor-chat .launcher{pointer-events:auto}#chat-panel{width:100%}}
+#sardor-chat .chat-opt{display:flex;flex-direction:row;align-items:center;gap:8px;padding:0 16px 11px;font-size:12px;cursor:pointer}
+#sardor-chat .chat-opt input{appearance:auto;flex:none;width:16px;height:16px;margin:0;padding:0;accent-color:#7bb434}
+@media(max-height:590px){#chat-panel{overflow:auto}.chat-log{flex:1 0 130px}}

@@ -1,0 +1,7 @@
+__pycache__/
+.env
+.env.*
+.dev.vars*
+*.bin
+uzcoiner/.wrangler/
+node_modules/
